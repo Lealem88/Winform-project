@@ -8,3 +8,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using System.Configuration;
+
+
+namespace Lab_ex_ADO
+{
+    public partial class Form1 : Form
+    {
+
+        SqlConnection con;
