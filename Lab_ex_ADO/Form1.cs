@@ -58,3 +58,13 @@ namespace Lab_ex_ADO
                 dataGridView1.Rows[bs.Position].Selected = true;
                 lblStatus.Text = $"Record {bs.Position + 1} of {ds.Tables[0].Rows.Count}";
             }
+        }
+
+        private void btnLoad_Click(object sender, EventArgs e)
+        {
+            LoadData();
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            using(var conn = new SqlConnection(cs))
