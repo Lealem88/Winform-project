@@ -68,3 +68,13 @@ namespace Lab_ex_ADO
         private void btnAdd_Click(object sender, EventArgs e)
         {
             using(var conn = new SqlConnection(cs))
+            using(var cmd = new SqlCommand("Insert into Users (ID, FirstName,FatherName, Department) values (@Id,@FirstName,@FatherName, @Department)", conn))
+            {
+                cmd.Parameters.AddWithValue("@Id", int.Parse(txtID.Text));
+                cmd.Parameters.AddWithValue("@FirstName", txtFirstName.Text);
+                cmd.Parameters.AddWithValue("@FatherName", txtFatherName.Text);
+                cmd.Parameters.AddWithValue("@Department", txtDepartment.Text);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+
