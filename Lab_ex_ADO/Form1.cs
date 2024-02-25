@@ -78,3 +78,13 @@ namespace Lab_ex_ADO
                 cmd.ExecuteNonQuery();
             }
 
+            LoadData();
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            using (var conn = new SqlConnection(cs))
+            using(var cmd = new SqlCommand("Update Users set FirstName=@FirstName, FatherName=@FatherName, Department=@Department where ID=@Id", conn))
+            {
+                cmd.Parameters.AddWithValue("@Id", int.Parse(txtID.Text));
+                cmd.Parameters.AddWithValue("@FirstName", txtFirstName.Text);
