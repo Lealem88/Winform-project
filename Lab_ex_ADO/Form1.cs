@@ -88,3 +88,13 @@ namespace Lab_ex_ADO
             {
                 cmd.Parameters.AddWithValue("@Id", int.Parse(txtID.Text));
                 cmd.Parameters.AddWithValue("@FirstName", txtFirstName.Text);
+                cmd.Parameters.AddWithValue("@FatherName", txtFatherName.Text);
+                cmd.Parameters.AddWithValue("@Department", txtDepartment.Text);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+            LoadData();
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
