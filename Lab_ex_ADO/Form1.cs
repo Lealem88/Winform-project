@@ -108,3 +108,13 @@ namespace Lab_ex_ADO
             LoadData();
         }
 
+        private void btnFirst_Click(object sender, EventArgs e)
+        {
+            bs.MoveFirst();
+            UpdateStatus();
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            bs.MoveNext();
+            UpdateStatus();
