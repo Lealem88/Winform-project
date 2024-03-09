@@ -118,3 +118,13 @@ namespace Lab_ex_ADO
         {
             bs.MoveNext();
             UpdateStatus();
+        }
+
+        private void btnPrev_Click(object sender, EventArgs e)
+        {
+            bs.MovePrevious();
+            UpdateStatus();
+        }
+
+        private void btnLast_Click(object sender, EventArgs e)
+        {
