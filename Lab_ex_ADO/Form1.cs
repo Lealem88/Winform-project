@@ -128,3 +128,13 @@ namespace Lab_ex_ADO
 
         private void btnLast_Click(object sender, EventArgs e)
         {
+            bs.MoveLast();
+            UpdateStatus();
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+    }
+}
