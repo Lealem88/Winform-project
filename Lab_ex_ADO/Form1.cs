@@ -25,5 +25,15 @@ namespace Lab_ex_ADO
         {
             InitializeComponent();
         }
+
+        private void LoadData()
+        {
+            con = new SqlConnection(cs);
+            da = new SqlDataAdapter("Select * FROM Users", con);
+            ds.Clear();
+            da.Fill(ds);
+            bs.DataSource = ds.Tables[0];
+            dataGridView1.DataSource = bs;
+        }
     }
 }
