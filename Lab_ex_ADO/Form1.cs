@@ -34,6 +34,14 @@ namespace Lab_ex_ADO
             da.Fill(ds);
             bs.DataSource = ds.Tables[0];
             dataGridView1.DataSource = bs;
+            txtID.DataBindings.Clear();
+            txtFirstName.DataBindings.Clear();
+            txtFatherName.DataBindings.Clear();
+
+            txtID.DataBindings.Add("Text", bs, "ID");
+            txtFirstName.DataBindings.Add("Text", bs, "FirstName");
+            txtFatherName.DataBindings.Add("Text", bs, "FatherName");
+            UpdateStatus();
         }
     }
 }
