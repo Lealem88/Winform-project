@@ -43,5 +43,17 @@ namespace Lab_ex_ADO
             txtFatherName.DataBindings.Add("Text", bs, "FatherName");
             UpdateStatus();
         }
+        private void UpdateStatus() {
+            if (ds.Tables.Count == 0 || ds.Tables[0].Rows.Count == 0)
+            {
+                lblStatus.Text = "No Records";
+            }
+            dataGridView1.ClearSelection();
+            if (bs.Position >= 0 && bs.Position < dataGridView1.Rows.Count)
+            {
+                dataGridView1.Rows[bs.Position].Selected = true;
+                lblStatus.Text = $"Record {bs.Position + 1} of {ds.Tables[0].Rows.Count}";
+            }
+        }
     }
 }
