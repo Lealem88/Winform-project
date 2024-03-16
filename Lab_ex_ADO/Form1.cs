@@ -55,5 +55,9 @@ namespace Lab_ex_ADO
                 lblStatus.Text = $"Record {bs.Position + 1} of {ds.Tables[0].Rows.Count}";
             }
         }
+        private void btnLoad_Click(object sender, EventArgs e)
+        {
+            LoadData();
+        }
     }
 }
