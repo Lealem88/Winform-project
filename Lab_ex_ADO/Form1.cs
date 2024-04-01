@@ -88,5 +88,16 @@ namespace Lab_ex_ADO
             }
             LoadData();
         }
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            using (var conn = new SqlConnection(cs))
+            using (var cmd = new SqlCommand("Delete from Users where ID=@Id", conn))
+            {
+                cmd.Parameters.AddWithValue("@Id", int.Parse(txtID.Text));
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+            LoadData();
+        }
     }
 }
